@@ -12,4 +12,6 @@ public interface IProductDAO {
     Product insert(Product product);
 
     void update(Product product, int id);
+
+    void delete(int id);
 }

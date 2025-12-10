@@ -15,4 +15,6 @@ public interface ICategoryDAO {
 
     void update(Category category, int id);
 
+    void delete(int id);
+
 }

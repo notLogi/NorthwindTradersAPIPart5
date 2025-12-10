@@ -38,4 +38,11 @@ public class ProductsController {
     public void updateProduct(@RequestBody Product product, @PathVariable Integer productId){
         productDAO.update(product, productId);
     }
+
+    @RequestMapping(path="/product/{id}",method=RequestMethod.DELETE)
+    @ResponseStatus(value = HttpStatus.NO_CONTENT)
+    public void deleteProduct (@PathVariable int id)
+    {
+        productDAO.delete(id);
+    }
 }

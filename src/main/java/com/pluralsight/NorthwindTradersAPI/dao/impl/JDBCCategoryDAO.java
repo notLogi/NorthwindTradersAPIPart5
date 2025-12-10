@@ -92,4 +92,15 @@ public class JDBCCategoryDAO implements ICategoryDAO {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public void delete(int id){
+        try(Connection connection = dataSource.getConnection();
+            PreparedStatement preparedStatement = connection.prepareStatement("DELETE FROM categories WHERE CategoryID = ?")){
+            preparedStatement.setInt(1, id);
+            preparedStatement.executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

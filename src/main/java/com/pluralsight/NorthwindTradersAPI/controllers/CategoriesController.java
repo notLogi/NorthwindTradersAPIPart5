@@ -40,4 +40,11 @@ public class CategoriesController {
         categoryDAO.update(category, categoryId);
     }
 
+    @RequestMapping(path="/category/{id}",method=RequestMethod.DELETE)
+    @ResponseStatus(value = HttpStatus.NO_CONTENT)
+    public void deleteEmployee (@PathVariable int id)
+    {
+        categoryDAO.delete(id);
+    }
+
 }
